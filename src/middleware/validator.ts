@@ -31,7 +31,7 @@ export const validateBody = (requiredFields: string[]) => {
  */
 export const sanitizePhone = (
   req: Request,
-  res: Response,
+  _res: Response,
   next: NextFunction
 ): void => {
   if (req.body.phone) {

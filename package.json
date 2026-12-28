@@ -9,7 +9,9 @@
     "dev": "ts-node-dev --respawn --transpile-only src/server.ts",
     "worker": "node dist/workers/otpWorker.js",
     "dev:worker": "ts-node-dev --respawn --transpile-only src/workers/otpWorker.ts",
-    "watch": "tsc -w"
+    "watch": "tsc -w",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
   },
   "keywords": [
     "otp",
@@ -22,25 +24,26 @@
   "author": "",
   "license": "MIT",
   "dependencies": {
+    "axios": "^1.6.5",
+    "bullmq": "^5.1.5",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
     "express": "^4.18.2",
+    "express-mongo-sanitize": "^2.2.0",
+    "express-rate-limit": "^7.1.5",
+    "helmet": "^7.1.0",
     "mongoose": "^8.0.3",
     "redis": "^4.6.12",
-    "bullmq": "^5.1.5",
-    "axios": "^1.6.5",
-    "dotenv": "^16.3.1",
-    "winston": "^3.11.0",
-    "express-rate-limit": "^7.1.5",
-    "express-mongo-sanitize": "^2.2.0",
-    "helmet": "^7.1.0",
-    "cors": "^2.8.5"
+    "winston": "^3.11.0"
   },
   "devDependencies": {
+    "@types/cors": "^2.8.17",
     "@types/express": "^4.17.21",
     "@types/node": "^20.10.6",
-    "@types/cors": "^2.8.17",
-    "typescript": "^5.3.3",
+    "nodemon": "^3.0.2",
     "ts-node": "^10.9.2",
     "ts-node-dev": "^2.0.0",
-    "nodemon": "^3.0.2"
+    "typescript": "^5.3.3",
+    "vitest": "^3.2.4"
   }
 }

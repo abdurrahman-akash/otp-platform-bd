@@ -167,7 +167,7 @@ class OTPService {
       // Check expiry
       if (Date.now() > otpData.expiresAt) {
         await redis.del(otpKey);
-        await OTPLog.updateOne(
+        await OTPLog.findOneAndUpdate(
           { phoneHash: phoneHashValue, status: { $in: ['pending', 'sent'] } },
           { status: 'expired' },
           { sort: { createdAt: -1 } }
@@ -183,7 +183,7 @@ class OTPService {
       // Check verification attempts
       if (otpData.verificationAttempts >= this.MAX_VERIFY_ATTEMPTS) {
         await redis.del(otpKey);
-        await OTPLog.updateOne(
+        await OTPLog.findOneAndUpdate(
           { phoneHash: phoneHashValue, status: { $in: ['pending', 'sent'] } },
           { status: 'failed' },
           { sort: { createdAt: -1 } }
@@ -202,7 +202,7 @@ class OTPService {
         otpData.verificationAttempts += 1;
         await redis.setEx(otpKey, this.OTP_EXPIRY, JSON.stringify(otpData));
 
-        await OTPLog.updateOne(
+        await OTPLog.findOneAndUpdate(
           { phoneHash: phoneHashValue, status: { $in: ['pending', 'sent'] } },
           {
             $inc: { verificationAttempts: 1 },
@@ -222,7 +222,7 @@ class OTPService {
       await redis.del(otpKey);
 
       // Update OTP log
-      await OTPLog.updateOne(
+      await OTPLog.findOneAndUpdate(
         { phoneHash: phoneHashValue, status: { $in: ['pending', 'sent'] } },
         {
           status: 'verified',
@@ -266,7 +266,7 @@ class OTPService {
       const normalizedPhone = normalizePhone(phone);
       const phoneHashValue = hashPhone(normalizedPhone);
 
-      await OTPLog.updateOne(
+      await OTPLog.findOneAndUpdate(
         { phoneHash: phoneHashValue, status: 'pending' },
         {
           channel,

@@ -155,7 +155,7 @@ export const verifyOTP = async (req: Request, res: Response): Promise<void> => {
  */
 export const resendOTP = async (req: Request, res: Response): Promise<void> => {
   try {
-    const { phone, telegramId } = req.body;
+    const { phone } = req.body;
 
     // Validate input
     if (!phone) {
@@ -185,7 +185,7 @@ export const resendOTP = async (req: Request, res: Response): Promise<void> => {
  * Get Queue Stats (for monitoring)
  * GET /api/v1/otp/stats
  */
-export const getQueueStats = async (req: Request, res: Response): Promise<void> => {
+export const getQueueStats = async (_req: Request, res: Response): Promise<void> => {
   try {
     const stats = await otpQueue.getStats();
 
@@ -206,7 +206,7 @@ export const getQueueStats = async (req: Request, res: Response): Promise<void> 
  * Health check
  * GET /api/v1/otp/health
  */
-export const healthCheck = async (req: Request, res: Response): Promise<void> => {
+export const healthCheck = async (_req: Request, res: Response): Promise<void> => {
   res.status(200).json({
     success: true,
     message: 'OTP Service is running',
