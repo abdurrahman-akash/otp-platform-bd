@@ -28,7 +28,7 @@ app.use('/api/', apiLimiter);
 app.use('/api/v1/otp', otpRoutes);
 
 // Root route
-app.get('/', (req, res) => {
+app.get('/', (_req, res) => {
   res.json({
     success: true,
     message: 'OTP Platform BD API',
@@ -44,7 +44,7 @@ app.get('/', (req, res) => {
 });
 
 // Health check
-app.get('/health', (req, res) => {
+app.get('/health', (_req, res) => {
   res.json({
     success: true,
     message: 'Server is running',

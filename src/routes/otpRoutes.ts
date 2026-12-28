@@ -7,7 +7,7 @@ import {
   healthCheck,
 } from '../controllers/otpController';
 
-const router = Router();
+const router: ReturnType<typeof Router> = Router();
 
 /**
  * @route   POST /api/v1/otp/send
